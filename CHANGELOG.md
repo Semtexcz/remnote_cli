@@ -1,3 +1,9 @@
+## [0.3.1] - 2026-04-22
+
+### Changed
+
+- Added a progress bar to the `download-remnote-assets` command so parallel downloads report completion status while they run.
+
 ## [0.3.0] - 2026-04-22
 
 ### Added

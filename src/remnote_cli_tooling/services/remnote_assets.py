@@ -10,7 +10,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 
 S3_BASE_URL = "https://remnote-user-data.s3.amazonaws.com/"
@@ -203,7 +203,12 @@ def download_one(
 
 
 def download_assets(
-    assets: list[AssetRef], output_dir: Path, workers: int, force: bool, timeout: float
+    assets: list[AssetRef],
+    output_dir: Path,
+    workers: int,
+    force: bool,
+    timeout: float,
+    progress_callback: Callable[[], None] | None = None,
 ) -> list[dict[str, Any]]:
     """Download assets concurrently and return manifest records."""
 
@@ -215,6 +220,8 @@ def download_assets(
         }
         for future in as_completed(futures):
             records.append(future.result())
+            if progress_callback is not None:
+                progress_callback()
 
     records.sort(key=lambda item: item["filename"].lower())
     return records

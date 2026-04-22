@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "remnote-cli-tooling"
-version = "0.3.0"
+version = "0.3.1"
 description = "Remnote tooling for exports"
 authors = ["Daniel Kopecký <kopecky.d@seznam.cz>"]
 readme = "README.md"

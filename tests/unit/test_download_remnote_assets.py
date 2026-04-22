@@ -9,7 +9,8 @@ import pytest
 from click.testing import CliRunner
 
 from remnote_cli_tooling.main import cli
-from remnote_cli_tooling.services.remnote_assets import discover_assets
+from remnote_cli_tooling.services import remnote_assets
+from remnote_cli_tooling.services.remnote_assets import AssetRef, discover_assets
 
 
 def test_discover_assets_combines_urls_and_placeholders() -> None:
@@ -87,3 +88,39 @@ def test_download_command_requires_export_files() -> None:
 
     assert result.exit_code != 0
     assert "Missing rem.json in current directory." in result.output
+
+
+def test_download_assets_reports_progress(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The downloader should invoke the progress callback once per completed asset."""
+
+    assets = [
+        AssetRef(url="https://example.com/a", filename="a.png", source="rem.json", kind="s3_url"),
+        AssetRef(url="https://example.com/b", filename="b.png", source="rem.json", kind="s3_url"),
+    ]
+    completed: list[str] = []
+
+    def fake_download_one(
+        asset: AssetRef, output_dir: Path, force: bool, timeout: float
+    ) -> dict[str, object]:
+        return {
+            "url": asset.url,
+            "filename": asset.filename,
+            "source": asset.source,
+            "kind": asset.kind,
+            "path": str(output_dir / asset.filename),
+            "status": "downloaded",
+        }
+
+    monkeypatch.setattr(remnote_assets, "download_one", fake_download_one)
+
+    records = remnote_assets.download_assets(
+        assets=assets,
+        output_dir=tmp_path,
+        workers=2,
+        force=False,
+        timeout=30.0,
+        progress_callback=lambda: completed.append("done"),
+    )
+
+    assert len(records) == 2
+    assert completed == ["done", "done"]

@@ -84,13 +84,20 @@ def download_remnote_assets_command(
     if dry_run:
         records = build_dry_run_records(assets, output_dir)
     else:
-        records = download_assets(
-            assets=assets,
-            output_dir=output_dir,
-            workers=workers,
-            force=force,
-            timeout=timeout,
-        )
+        with click.progressbar(
+            length=len(assets),
+            label="Downloading assets",
+            show_eta=True,
+            show_percent=True,
+        ) as progress_bar:
+            records = download_assets(
+                assets=assets,
+                output_dir=output_dir,
+                workers=workers,
+                force=force,
+                timeout=timeout,
+                progress_callback=lambda: progress_bar.update(1),
+            )
 
     manifest_path = write_manifest(output_dir, records)
     print_summary(records, manifest_path)

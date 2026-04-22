@@ -2,16 +2,21 @@
 
 ## Goal
 
-What is the purpose of this project?
+Provide a CLI tool for processing RemNote exports, including downloading all associated assets from cloud storage (currently S3).
 
 ## Target User
 
-Who is this for?
+Power users who want to parse, transform, and work with exported RemNote data programmatically.
 
 ## Value
 
-What value does it deliver?
+Enables full access to RemNote data outside the platform
+Automates asset retrieval (images, files, etc.)
+Allows integration with custom workflows (e.g. Obsidian, scripts, data pipelines)
 
 ## Non-Goals
 
-What this project will NOT do.
+No GUI (CLI only)
+Not a full RemNote replacement
+No real-time sync with RemNote
+No beginner-friendly abstractions

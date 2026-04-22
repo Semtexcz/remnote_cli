@@ -1,3 +1,13 @@
+## [0.3.0] - 2026-04-22
+
+### Added
+
+- A new `remnote-cli` entry point that exposes the package CLI through Click.
+
+### Changed
+
+- Reworked the RemNote asset downloader into a thin Click command backed by separated service-layer logic.
+
 ## [0.2.0] - 2026-04-21
 
 ### Added

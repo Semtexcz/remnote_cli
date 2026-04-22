@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "remnote-cli-tooling"
-version = "0.1.0"
+version = "0.3.0"
 description = "Remnote tooling for exports"
 authors = ["Daniel Kopecký <kopecky.d@seznam.cz>"]
 readme = "README.md"
@@ -8,6 +8,7 @@ packages = [{ include = "remnote_cli_tooling", from = "src" }]
 
 [tool.poetry.dependencies]
 python = "^3.13"
+click = "^8.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0"
@@ -17,6 +18,7 @@ mypy = "^1.8"
 pre-commit = "^3.6"
 
 [tool.poetry.scripts]
+"remnote-cli" = "remnote_cli_tooling.main:main"
 "remnote-cli-tooling" = "remnote_cli_tooling.main:main"
 
 [tool.pytest.ini_options]
